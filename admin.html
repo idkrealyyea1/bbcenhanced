@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBC English Academy — Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <span class="logo-bbc">BBC</span>
+        <span class="logo-sub">Admin Portal</span>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-user" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="Enter password" required />
+        </div>
+        <div id="login-error" class="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="dashboard" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-bbc">BBC</span>
+        <span class="logo-sub">Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-page="overview">
+          <span>📊</span> Overview
+        </button>
+        <button class="sidebar-link" data-page="students">
+          <span>👥</span> Students
+        </button>
+        <button class="sidebar-link" data-page="courses">
+          <span>📚</span> Courses
+        </button>
+        <button class="sidebar-link" data-page="settings">
+          <span>⚙️</span> Settings
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-link">
+          <span>🌐</span> View Website
+        </a>
+        <button class="sidebar-link" id="logout-btn">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dash-header">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <h1 id="page-title">Overview</h1>
+        <div class="dash-header-right">
+          <span class="admin-name">Admin</span>
+          <div class="admin-avatar">A</div>
+        </div>
+      </header>
+
+      <!-- Overview Page -->
+      <div id="page-overview" class="page active">
+        <div class="stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon">👥</div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-num" id="stat-total-students">0</div>
+              <div class="dash-stat-label">Total Students</div>
+            </div>
+            <div class="dash-stat-trend up">↑ 12%</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon">🆕</div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-num" id="stat-new-reg">0</div>
+              <div class="dash-stat-label">New Registrations</div>
+            </div>
+            <div class="dash-stat-trend up">↑ 8%</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon">📚</div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-num">20</div>
+              <div class="dash-stat-label">Total Courses</div>
+            </div>
+            <div class="dash-stat-trend neutral">—</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon">🎓</div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-num">95%</div>
+              <div class="dash-stat-label">Success Rate</div>
+            </div>
+            <div class="dash-stat-trend up">↑ 2%</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3>Recent Activity</h3>
+          <div id="recent-activity" class="activity-list"></div>
+        </div>
+      </div>
+
+      <!-- Students Page -->
+      <div id="page-students" class="page">
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>Student Registrations</h3>
+            <div class="card-actions">
+              <input type="text" id="student-search" placeholder="Search students..." class="dash-search" />
+              <button class="btn btn-small btn-outline" id="export-btn">Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Name ↕</th>
+                  <th class="sortable" data-sort="email">Email ↕</th>
+                  <th>Phone</th>
+                  <th class="sortable" data-sort="course">Course ↕</th>
+                  <th class="sortable" data-sort="timestamp">Date ↕</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody"></tbody>
+            </table>
+          </div>
+          <div id="no-students" class="empty-state" style="display:none;">
+            <span>📭</span>
+            <p>No student registrations yet</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses Page -->
+      <div id="page-courses" class="page">
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>Course Statistics</h3>
+          </div>
+          <div class="course-stats-grid" id="course-stats"></div>
+        </div>
+      </div>
+
+      <!-- Settings Page -->
+      <div id="page-settings" class="page">
+        <div class="dash-card">
+          <h3>Dashboard Settings</h3>
+          <div class="settings-form">
+            <div class="form-group">
+              <label>Google Sheets Script URL</label>
+              <input type="text" id="gs-script-url" placeholder="Paste your Google Apps Script Web App URL..." />
+              <p class="form-hint">Enter the URL from Deploy > New Deployment > Web App in Google Apps Script</p>
+            </div>
+            <div class="form-group">
+              <label>Admin Username</label>
+              <input type="text" id="admin-user-setting" />
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="admin-pass-setting" placeholder="Leave blank to keep current" />
+            </div>
+            <button class="btn btn-primary" id="save-settings">Save Settings</button>
+            <div id="settings-saved" class="settings-saved" style="display:none;">✅ Settings saved</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3>Google Sheets Integration Guide</h3>
+          <div class="guide">
+            <ol>
+              <li>Go to <a href="https://script.google.com" target="_blank">script.google.com</a></li>
+              <li>Create a new project</li>
+              <li>Paste the following code:</li>
+            </ol>
+            <pre class="code-block">
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.name,
+    data.email,
+    data.phone,
+    data.course,
+    data.message,
+    data.timestamp
+  ]);
+  return ContentService.createTextOutput(
+    JSON.stringify({status: 'success'})
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var headers = data.shift();
+  var result = data.map(function(row) {
+    var obj = {};
+    headers.forEach(function(h, i) { obj[h] = row[i]; });
+    return obj;
+  });
+  return ContentService.createTextOutput(
+    JSON.stringify(result)
+  ).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            <ol start="4">
+              <li>Deploy as Web App (Anyone can access)</li>
+              <li>Copy the URL and paste it in the field above</li>
+              <li>Create a Google Sheet and link it to the script</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
